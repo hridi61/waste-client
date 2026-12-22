@@ -1,0 +1,39 @@
+import { betterAuth } from "better-auth";
+import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { jwt } from "better-auth/plugins";
+import { nextCookies } from "better-auth/next-js";
+import { MongoClient } from "mongodb";
+
+const client = new MongoClient(process.env.MONGODB_URI!);
+export const db = client.db();
+
+export const auth = betterAuth({
+  database: mongodbAdapter(db, { client }),
+  emailAndPassword: { enabled: true, minPasswordLength: 8 },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    },
+  },
+  user: {
+    additionalFields: {
+      role: { type: "string", defaultValue: "customer", input: false },
+      phone: { type: "string", required: false },
+      isActive: { type: "boolean", defaultValue: true, input: false },
+    },
+  },
+  plugins: [
+    jwt({
+      jwt: {
+        definePayload: ({ user }) => ({
+          id: user.id,
+          email: user.email,
+          role: (user as any).role,
+        }),
+        expirationTime: "1h",
+      },
+    }),
+    nextCookies(), // সবসময় সবার শেষে
+  ],
+});
