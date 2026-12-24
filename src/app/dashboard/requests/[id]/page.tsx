@@ -38,6 +38,18 @@ export default function RequestDetails() {
     }
   };
 
+    const pay = async () => {
+    try {
+      const res = await apiFetch("/payments/create-session", {
+        method: "POST",
+        body: JSON.stringify({ requestId: id }),
+      });
+      window.location.href = res.url;
+    } catch (e: any) {
+      toast.error(e.message);
+    }
+  };
+
   if (loading) return <Skeleton className="h-64 w-full" />;
   if (!r) return <p>Request পাওয়া যায়নি।</p>;
 
@@ -87,6 +99,10 @@ export default function RequestDetails() {
         <p>Final fee: {r.finalFee != null ? `৳${r.finalFee.toFixed(2)}` : "-"}</p>
         {r.collectionNotes && <p>Notes: {r.collectionNotes}</p>}
       </div>
+
+            {r.status === "AWAITING_PAYMENT" && (
+        <Button onClick={pay}>Pay Now ৳{r.finalFee}</Button>
+      )}
 
       {canCancel && <Button variant="destructive" onClick={cancel}>Cancel Request</Button>}
     </div>
