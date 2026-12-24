@@ -24,9 +24,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Email already exists" }, { status: 409 });
 
   const ctx = await auth.$context;
-  const user = await ctx.internalAdapter.createUser({
-    name, email, phone, role: "operator", isActive: true, emailVerified: true,
-  } as any);
+  const user = await ctx.internalAdapter.createUser(
+    { name, email, phone, role: "operator", isActive: true, emailVerified: true } as any,
+    { method: "admin" }
+  );
+
   await ctx.internalAdapter.linkAccount({
     userId: user.id,
     providerId: "credential",

@@ -11,14 +11,17 @@ async function createUser(
   if (exists) return console.log("Already exists:", email);
 
   const ctx = await auth.$context;
-  const user = await ctx.internalAdapter.createUser({
-    name,
-    email,
-    phone,
-    role,
-    isActive: true,
-    emailVerified: true,
-  } as any);
+  const user = await ctx.internalAdapter.createUser(
+    {
+      name,
+      email,
+      phone,
+      role,
+      isActive: true,
+      emailVerified: true,
+    } as any,
+    { method: "admin" }
+  );
 
   await ctx.internalAdapter.linkAccount({
     userId: user.id,

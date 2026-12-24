@@ -100,6 +100,18 @@ export default function RequestDetails() {
         {r.collectionNotes && <p>Notes: {r.collectionNotes}</p>}
       </div>
 
+            {r.items.some((it: any) => it.processingStatus === "PROCESSED") && (
+        <div className="rounded-lg border p-4 text-sm space-y-1">
+          <p className="font-semibold">Recycling summary</p>
+          {r.items.map((it: any) => (
+            <p key={it._id}>
+              {it.categoryName}: Recyclable {it.recyclableWeight ?? "-"} kg,
+              Non-recyclable {it.nonRecyclableWeight ?? "-"} kg
+            </p>
+          ))}
+        </div>
+      )}
+
             {r.status === "AWAITING_PAYMENT" && (
         <Button onClick={pay}>Pay Now ৳{r.finalFee}</Button>
       )}
