@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+export const dynamic = "force-dynamic";
 
 async function getCategories() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories?active=true&limit=12`, {
-      next: { revalidate: 60 },
+            cache: "no-store",
     });
     return (await res.json()).data ?? [];
   } catch {
