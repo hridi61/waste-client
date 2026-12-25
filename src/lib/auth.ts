@@ -9,6 +9,12 @@ export const db = client.db();
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
+  baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins: [
+    "https://waste-client-phi.vercel.app",
+    "https://waste-client-git-main-hridi1.vercel.app",
+    "http://localhost:3000",
+  ],
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   socialProviders: {
     google: {
