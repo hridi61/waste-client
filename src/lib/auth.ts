@@ -4,7 +4,16 @@ import { jwt } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
+const globalForMongo = globalThis as unknown as { _mongoClient?: MongoClient };
+
+const client =
+  globalForMongo._mongoClient ??
+  new MongoClient(process.env.MONGODB_URI!, {
+    maxPoolSize: 5,
+    serverSelectionTimeoutMS: 10000,
+  });
+globalForMongo._mongoClient = client;
+
 export const db = client.db();
 
 export const auth = betterAuth({
