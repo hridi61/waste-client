@@ -11,6 +11,7 @@ export default function RecyclingPage() {
   const [items, setItems] = useState<any[]>([]);
   const [form, setForm] = useState<Record<string, any>>({});
   const [loading, setLoading] = useState(true);
+  const [centers, setCenters] = useState<any[]>([]);
 
   const load = useCallback(async () => {
     try {
@@ -24,6 +25,9 @@ export default function RecyclingPage() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    apiFetch("/recycling/centers").then((r) => setCenters(r.data)).catch((e) => toast.error(e.message));
+  }, []);
 
   const set = (itemId: string, key: string, value: string) =>
     setForm((f) => ({ ...f, [itemId]: { ...f[itemId], [key]: value } }));
@@ -87,8 +91,13 @@ export default function RecyclingPage() {
                     onChange={(e) => set(it._id, "recyclable", e.target.value)} />
                   <Input type="number" min="0" step="0.1" placeholder="Non-recyclable kg"
                     onChange={(e) => set(it._id, "nonRecyclable", e.target.value)} />
-                  <Input placeholder="Recycling center (optional)"
-                    onChange={(e) => set(it._id, "center", e.target.value)} />
+                  <select className="rounded-md border bg-background p-2 text-sm"
+                    onChange={(e) => set(it._id, "center", e.target.value)}>
+                    <option value="">Recycling center (optional)</option>
+                    {centers.map((c) => (
+                      <option key={c._id} value={c.name}>{c.name}</option>
+                    ))}
+                  </select>
                   <Input placeholder="Notes (optional)"
                     onChange={(e) => set(it._id, "notes", e.target.value)} />
                   <Button size="sm" onClick={() => save(r._id, it._id)}>Save</Button>
