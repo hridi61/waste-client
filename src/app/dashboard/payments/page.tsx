@@ -4,15 +4,15 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function PaymentsPage() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sel, setSel] = useState<any>(null);
+  const [view, setView] = useState<any>(null);
 
   useEffect(() => {
     apiFetch("/payments/mine")
@@ -22,6 +22,8 @@ export default function PaymentsPage() {
   }, []);
 
   if (loading) return <Skeleton className="h-64 w-full" />;
+
+  const date = (p: any) => new Date(p.paidAt || p.createdAt).toLocaleString();
 
   return (
     <div className="space-y-4">
@@ -42,17 +44,15 @@ export default function PaymentsPage() {
           <TableBody>
             {items.map((p) => (
               <TableRow key={p._id}>
-                <TableCell>
-                  <Link href={`/dashboard/requests/${p.requestId}`} className="text-green-700 underline">
-                    {p.requestNo}
-                  </Link>
-                </TableCell>
+                <TableCell>{p.requestNo}</TableCell>
                 <TableCell>৳{p.amount}</TableCell>
                 <TableCell>{p.method}</TableCell>
                 <TableCell className="text-xs">{p.transactionId || "-"}</TableCell>
                 <TableCell><Badge>{p.status}</Badge></TableCell>
-                <TableCell>{new Date(p.paidAt || p.createdAt).toLocaleDateString()}</TableCell>
-                <TableCell className="text-right"><Button size="sm" variant="outline" onClick={() => setSel(p)}>View Details</Button></TableCell>
+                <TableCell>{date(p)}</TableCell>
+                <TableCell className="text-right">
+                  <Button size="sm" variant="outline" onClick={() => setView(p)}>View Details</Button>
+                </TableCell>
               </TableRow>
             ))}
             {items.length === 0 && (
@@ -63,19 +63,23 @@ export default function PaymentsPage() {
           </TableBody>
         </Table>
       </div>
-      <Dialog open={!!sel} onOpenChange={(v) => !v && setSel(null)}>
+
+      <Dialog open={!!view} onOpenChange={(v) => !v && setView(null)}>
         <DialogContent>
-         <DialogHeader><DialogTitle>Payment Details</DialogTitle></DialogHeader>
-         {sel && (
-          <div className="space-y-2 text-sm">
-            <p>Request: {sel.requestNo}</p>
-            <p>Transaction ID: {sel.transactionId || "-"}</p>
-            <p>Amount: ৳{sel.amount}</p>
-            <p>Method: {sel.method}</p>
-            <p>Status: {sel.status}</p>
-            <p>Date: {new Date(sel.paidAt || sel.createdAt).toLocaleString()}</p>
-          </div>
-         )}
+          <DialogHeader><DialogTitle>Payment Details</DialogTitle></DialogHeader>
+          {view && (
+            <div className="space-y-2 break-all text-sm">
+              <p>Request: {view.requestNo}</p>
+              <p>Amount: ৳{view.amount}</p>
+              <p>Method: {view.method}</p>
+              <p>Status: {view.status}</p>
+              <p>Transaction ID: {view.transactionId || "-"}</p>
+              <p>Date: {date(view)}</p>
+              <Link href={`/dashboard/requests/${view.requestId}`} className="text-green-700 underline">
+                Request দেখো
+              </Link>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
