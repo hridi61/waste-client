@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   Truck, BadgeDollarSign, Leaf, ShieldCheck, CreditCard, BarChart3,
   FileText, UserCheck, PackageCheck, Wallet, Recycle,
@@ -155,7 +155,7 @@ export default async function Home() {
 
       {/* Stats */}
       <section className="mx-auto max-w-7xl px-4 py-16">
-        <h2 className="mb-8 text-center text-3xl font-bold">Our Impact</h2>
+        <h2 className="mb-8 text-center text-3xl font-bold">Our Goals</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.l} className="rounded-xl border bg-green-50 p-6 text-center">
