@@ -11,7 +11,7 @@ const Chart = ({ title, data }: { title: string; data: { name: string; value: nu
     <ResponsiveContainer width="100%" height={250}>
       <BarChart data={data}>
         <XAxis dataKey="name" fontSize={11} />
-        <YAxis fontSize={12} allowDecimals={false} />
+        <YAxis fontSize={12} />
         <Tooltip />
         <Bar dataKey="value" fill="#16a34a" />
       </BarChart>
@@ -33,22 +33,23 @@ export default function OperatorOverview() {
   if (loading) return <Skeleton className="h-64 w-full" />;
 
   const items = list.flatMap((r) => r.items);
-  const sum = (key: string) => items.reduce((a: number, i: any) => a + (i[key] || 0), 0);
+  const round = (n: number) => Math.round(n * 100) / 100;
+  const sum = (key: string) => round(items.reduce((a: number, i: any) => a + (i[key] || 0), 0));
   const count = (...s: string[]) => list.filter((r) => s.includes(r.status)).length;
 
   const group = (rows: { name: string; value: number }[]) => {
     const map: Record<string, number> = {};
-    rows.forEach((x) => (map[x.name] = (map[x.name] || 0) + x.value));
+    rows.forEach((x) => (map[x.name] = round((map[x.name] || 0) + x.value)));
     return Object.entries(map).map(([name, value]) => ({ name, value }));
   };
 
   const cards = [
-    ["Assigned", list.length],
-    ["To Collect", count("APPROVED", "SCHEDULED")],
-    ["To Recycle", count("PAID")],
+    ["Total Assigned", list.length],
+    ["New Assigned", count("APPROVED")],
+    ["Scheduled Pickups", count("SCHEDULED")],
+    ["Collected", count("COLLECTED", "AWAITING_PAYMENT", "PAID")],
     ["Completed", count("COMPLETED")],
-    ["Collected", `${sum("actualWeight")} kg`],
-    ["Recycled", `${sum("recyclableWeight")} kg`],
+    ["Total Waste Collected", `${sum("actualWeight")} kg`],
   ];
 
   return (
@@ -64,8 +65,11 @@ export default function OperatorOverview() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Chart title="Request Status" data={group(list.map((r) => ({ name: r.status, value: 1 })))} />
-        <Chart title="Collected by Category (kg)"
+        <Chart title="Collection Statistics"
+          data={group(list.map((r) => ({ name: r.status, value: 1 })))} />
+        <Chart title="Waste Category Distribution (items)"
+          data={group(items.map((i: any) => ({ name: i.categoryName, value: 1 })))} />
+        <Chart title="Collected Weight by Category (kg)"
           data={group(items.map((i: any) => ({ name: i.categoryName, value: i.actualWeight || 0 })))} />
         <Chart title="Recycled vs Non-recycled (kg)"
           data={[

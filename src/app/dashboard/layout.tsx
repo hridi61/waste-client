@@ -1,5 +1,6 @@
 import { requireRole } from "@/lib/session";
 import DashboardShell from "@/components/DashboardShell";
+import ChatWidget from "@/components/ChatWidget";
 
 export default async function CustomerLayout({
   children,
@@ -10,6 +11,7 @@ export default async function CustomerLayout({
   return (
     <DashboardShell role="customer" userName={session.user.name}>
       {children}
+      <ChatWidget />
     </DashboardShell>
   );
 }

@@ -28,17 +28,17 @@ export default function CustomerOverview() {
 
   const count = (...s: string[]) => requests.filter((r) => s.includes(r.status)).length;
   const spent = payments.filter((p) => p.status === "PAID").reduce((a, p) => a + p.amount, 0);
-  const recycled = requests
+  const collected = requests
     .flatMap((r) => r.items)
-    .reduce((a: number, i: any) => a + (i.recyclableWeight || 0), 0);
+    .reduce((a: number, i: any) => a + (i.actualWeight || 0), 0);
 
   const cards = [
     ["Total Requests", total],
-    ["Active", count("REQUESTED", "APPROVED", "SCHEDULED", "COLLECTED")],
-    ["Awaiting Payment", count("AWAITING_PAYMENT")],
-    ["Completed", count("COMPLETED")],
-    ["Total Paid", `৳${spent}`],
-    ["Recycled", `${recycled} kg`],
+    ["Pending Requests", count("REQUESTED", "APPROVED")],
+    ["Scheduled Pickups", count("SCHEDULED")],
+    ["Completed Collections", count("COMPLETED")],
+    ["Total Waste Collected", `${Math.round(collected * 100) / 100} kg`],
+    ["Total Amount Paid", `৳${spent}`],
   ];
 
   return (
@@ -57,6 +57,15 @@ export default function CustomerOverview() {
             <p className="text-2xl font-bold text-green-800">{value}</p>
           </div>
         ))}
+      </div>
+
+      <div className="rounded-xl border p-4">
+        <h2 className="mb-2 font-semibold">Status Overview</h2>
+        <div className="flex flex-wrap gap-2">
+          {[...new Set(requests.map((r) => r.status))].map((s) => (
+            <Badge key={s} variant="secondary">{s}: {count(s)}</Badge>
+          ))}
+        </div>
       </div>
 
       <div className="space-y-2 rounded-xl border p-4">
