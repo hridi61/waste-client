@@ -219,6 +219,11 @@ export default function RequestPickup() {
           <p className="text-xs text-muted-foreground">
             এটি আনুমানিক মূল্য। Operator আসল ওজন মাপার পর চূড়ান্ত fee নির্ধারিত হবে।
           </p>
+          {estimate < 100 && (
+            <p className="text-xs font-medium text-amber-700">
+             সর্বনিম্ন অনলাইন পেমেন্ট ৳১০০। ফি এর চেয়ে কম হলে অ্যাডমিনের সাথে যোগাযোগ করুন।
+            </p>
+          )}
         </div>
       )}
 
