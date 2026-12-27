@@ -27,7 +27,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const user: any = session?.user;
   const dash = getDashboardPath(user?.role);
-  const profile = user?.role === "customer" ? "/dashboard/profile" : dash;
+  const profile = user?.role === "customer" ? "/dashboard/profile" : user?.role === "operator" ? "/operator/profile" : dash;
 
   const logout = async () => {
     await signOut();

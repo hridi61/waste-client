@@ -20,6 +20,7 @@ const menus: Record<string, MenuItem[]> = {
     { label: "Overview", href: "/operator/dashboard" },
     { label: "My Requests", href: "/operator/requests" },
     { label: "Recycling", href: "/operator/recycling" },
+    { label: "Profile", href: "/operator/profile" },
   ],
   customer: [
     { label: "Overview", href: "/dashboard" },

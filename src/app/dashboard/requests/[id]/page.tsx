@@ -79,6 +79,11 @@ export default function RequestDetails() {
 
       <div className="rounded-lg border p-4 text-sm space-y-2">
         <p className="font-semibold">Waste details</p>
+        <div className="flex flex-wrap gap-2">
+          {r.items.map((it: any) => it.image?.url && (
+            <img key={it._id} src={it.image.url} alt={it.categoryName} className="h-20 w-20 rounded-lg object-cover" />
+          ))}
+        </div>
         {r.items.map((it: any) => (
           <div key={it._id} className="flex justify-between">
             <span>{it.categoryName} (৳{it.unitPrice}/kg)</span>

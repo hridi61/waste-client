@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
+import ImageUpload from "@/components/ImageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 type Category = { _id: string; name: string; pricePerKg: number; description: string; image: { url: string } };
 type Area = { _id: string; name: string; city: string };
-type Line = { weight: string; description: string };
+type Line = { weight: string; description: string; image?: string };
 
 const SLOTS = ["09:00 - 12:00", "12:00 - 15:00", "15:00 - 18:00"];
 
@@ -85,6 +86,7 @@ export default function RequestPickup() {
             categoryId: c._id,
             estimatedWeight: parseFloat(selected[c._id].weight),
             description: selected[c._id].description || undefined,
+            imageUrl: selected[c._id].image || undefined,
           })),
           pickup: { ...pickup, instructions: pickup.instructions || undefined },
         }),
@@ -153,6 +155,8 @@ export default function RequestPickup() {
                   />
                 </div>
               </div>
+              <ImageUpload label="Waste image (optional)" value={selected[c._id].image}
+                onChange={(image) => setSelected((prev) => ({ ...prev, [c._id]: { ...prev[c._id], image } }))} />
             </div>
           ))}
         </div>
