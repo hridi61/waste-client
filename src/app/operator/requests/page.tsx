@@ -16,6 +16,7 @@ export default function OperatorRequests() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
+  const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -23,7 +24,7 @@ export default function OperatorRequests() {
     setLoading(true);
     try {
       const res = await apiFetch(
-        `/operator-requests?page=${page}&limit=8&search=${search}&status=${status}`
+        `/operator-requests?page=${page}&limit=8&search=${search}&status=${status}&sort=${sort}`
       );
       setItems(res.data);
       setTotalPages(res.meta.totalPages || 1);
@@ -32,7 +33,7 @@ export default function OperatorRequests() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status]);
+  }, [page, search, status, sort]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -40,6 +41,11 @@ export default function OperatorRequests() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">My Assigned Requests</h1>
       <div className="flex flex-wrap gap-2">
+        <select className="rounded-md border bg-background p-2 text-sm" value={sort}
+          onChange={(e) => { setPage(1); setSort(e.target.value); }}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
         <Input placeholder="Request no / customer..." className="max-w-xs" value={search}
           onChange={(e) => { setPage(1); setSearch(e.target.value); }} />
         <select className="rounded-md border bg-background p-2 text-sm" value={status}

@@ -28,6 +28,7 @@ export default function AdminOperators() {
   const [items, setItems] = useState<Operator[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -44,7 +45,7 @@ export default function AdminOperators() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiFetch(`/operators?page=${page}&limit=8&search=${search}`);
+      const res = await apiFetch(`/operators?page=${page}&limit=8&search=${search}&sort=${sort}`);
       setItems(res.data);
       setTotalPages(res.meta.totalPages || 1);
     } catch (e: any) {
@@ -52,7 +53,7 @@ export default function AdminOperators() {
     } finally {
       setLoading(false);
     }
-  }, [page, search]);
+  }, [page, search, sort]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -136,6 +137,12 @@ export default function AdminOperators() {
         <h1 className="text-2xl font-bold">Operators</h1>
         <Button onClick={() => setCreateOpen(true)}>+ Add Operator</Button>
       </div>
+
+      <select className="rounded-md border bg-background p-2 text-sm" value={sort}
+          onChange={(e) => { setPage(1); setSort(e.target.value); }}>
+          <option value="newest">Newest first</option>
+          <option value="name">Name A-Z</option>
+        </select>
 
       <Input
         placeholder="Search by name or email..."

@@ -20,6 +20,7 @@ export default function AdminRequests() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [pay, setPay] = useState("");
+  const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -34,7 +35,7 @@ export default function AdminRequests() {
     setLoading(true);
     try {
       const res = await apiFetch(
-        `/requests?page=${page}&limit=8&search=${search}&status=${status}&paymentStatus=${pay}`
+        `/requests?page=${page}&limit=8&search=${search}&status=${status}&paymentStatus=${pay}&sort=${sort}`
       );
       setItems(res.data);
       setTotalPages(res.meta.totalPages || 1);
@@ -43,7 +44,7 @@ export default function AdminRequests() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status, pay]);
+  }, [page, search, status, pay, sort]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -95,6 +96,11 @@ export default function AdminRequests() {
       <h1 className="text-2xl font-bold">Collection Requests</h1>
 
       <div className="flex flex-wrap gap-2">
+        <select className="rounded-md border bg-background p-2 text-sm" value={sort}
+          onChange={(e) => { setPage(1); setSort(e.target.value); }}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
         <Input placeholder="Request no / customer name..." className="max-w-xs" value={search}
           onChange={(e) => { setPage(1); setSearch(e.target.value); }} />
         <select className="rounded-md border bg-background p-2 text-sm" value={status}
