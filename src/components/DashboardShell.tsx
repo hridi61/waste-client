@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import NotificationBell from "@/components/NotificationBell";
 
 type MenuItem = { label: string; href: string };
 
@@ -70,6 +71,7 @@ export default function DashboardShell({
         <header className="flex items-center justify-between border-b p-4">
           <span className="font-medium capitalize">{role} panel</span>
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <span className="text-sm">{userName}</span>
             <Button size="sm" variant="outline" onClick={logout}>Logout</Button>
           </div>
