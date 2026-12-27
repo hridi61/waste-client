@@ -98,6 +98,13 @@ export default function RequestDetails() {
         <p>Estimated fee: ৳{r.estimatedFee?.toFixed(2)}</p>
         <p>Final fee: {r.finalFee != null ? `৳${r.finalFee.toFixed(2)}` : "-"}</p>
         {r.collectionNotes && <p>Notes: {r.collectionNotes}</p>}
+        {r.proofImage?.url && (
+          <div className="pt-2">
+            <p className="mb-1">Collection proof:</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={r.proofImage.url} alt="Collection proof" className="h-40 rounded-lg border object-cover" />
+            </div>
+          )}
       </div>
 
             {r.items.some((it: any) => it.processingStatus === "PROCESSED") && (
