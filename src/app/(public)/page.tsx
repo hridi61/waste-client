@@ -31,10 +31,10 @@ const facts = [
 ];
 
 const stats = [
-  { n: "500+", l: "Pickups Completed" },
-  { n: "12 Tons", l: "Waste Recycled" },
-  { n: "300+", l: "Happy Customers" },
-  { n: "20+", l: "Service Areas" },
+  { n: "500+", l: "Pickup Target" },
+  { n: "12 Tons", l: "Recycling Target" },
+  { n: "300+", l: "Customer Target" },
+  { n: "20+", l: "Area Target" },
 ];
 
 const faqs = [
