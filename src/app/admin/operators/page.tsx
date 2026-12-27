@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -172,6 +173,9 @@ export default function AdminOperators() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right space-x-2 whitespace-nowrap">
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href={`/admin/operators/${o._id}`}>View</Link>
+                      </Button>
                       <Button size="sm" variant="outline" onClick={() => toggleActive(o)}>
                         {o.isActive === false ? "Activate" : "Deactivate"}
                       </Button>
