@@ -73,6 +73,17 @@ export default function AdminRequests() {
     }
   };
 
+  const cancel = async (id: string) => {
+    if (!confirm("এই request cancel করবেন?")) return;
+    try {
+      await apiFetch("/requests/" + id + "/admin-cancel", { method: "PATCH" });
+      toast.success("Request cancelled");
+      load();
+    } catch (e: any) {
+      toast.error(e.message);
+    }
+  };
+
   const reject = async () => {
     setBusy(true);
     try {
@@ -151,7 +162,7 @@ export default function AdminRequests() {
                           </Button>
                         )}
                         {canAssign && (
-                          <Button size="sm" variant="destructive" onClick={() => setRejectFor(r)}>Reject</Button>
+                          <><Button size="sm" variant="destructive" onClick={() => setRejectFor(r)}>Reject</Button> <Button size="sm" variant="outline" onClick={() => cancel(r._id)}>Cancel</Button></>
                         )}
                       </TableCell>
                     </TableRow>
