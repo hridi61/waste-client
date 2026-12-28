@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Recycle, Mail, Phone, MapPin } from "lucide-react";
 
 const Icon = ({ d, label }: { d: string; label: string }) => (
@@ -30,10 +30,10 @@ export default function Footer() {
             collection and make recycling easy.
           </p>
           <div className="flex gap-3">
-            <a href="#" aria-label="Facebook"><Icon d={icons.facebook} label="Facebook" /></a>
-            <a href="#" aria-label="X"><Icon d={icons.x} label="X" /></a>
-            <a href="#" aria-label="LinkedIn"><Icon d={icons.linkedin} label="LinkedIn" /></a>
-            <a href="#" aria-label="Instagram"><Icon d={icons.instagram} label="Instagram" /></a>
+            <a href="https://facebook.com" aria-label="Facebook"><Icon d={icons.facebook} label="Facebook" /></a>
+            <a href="https://x.com" aria-label="X"><Icon d={icons.x} label="X" /></a>
+            <a href="https://linkedin.com" aria-label="LinkedIn"><Icon d={icons.linkedin} label="LinkedIn" /></a>
+            <a href="https://instagram.com" aria-label="Instagram"><Icon d={icons.instagram} label="Instagram" /></a>
           </div>
         </div>
 
