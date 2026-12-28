@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
@@ -14,7 +14,7 @@ const menus: Record<string, MenuItem[]> = {
     { label: "Categories", href: "/admin/categories" },
     { label: "Operators", href: "/admin/operators" },
     { label: "Areas", href: "/admin/areas" },
-    { label: "Requests", href: "/admin/requests" },
+    { label: "Requests", href: "/admin/requests" }, { label: "Profile", href: "/admin/profile" },
   ],
   operator: [
     { label: "Overview", href: "/operator/dashboard" },
