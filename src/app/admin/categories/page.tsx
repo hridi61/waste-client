@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 import { useEffect, useState, useCallback } from "react";
-import { toast } from "sonner";
+import { toast } from "sonner"; import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -181,7 +181,7 @@ export default function AdminCategories() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right space-x-2">
-                      <Button size="sm" variant="outline" onClick={() => openEdit(c)}>Edit</Button>
+                      <Button size="sm" variant="outline" asChild><Link href={`/admin/categories/${c._id}`}>View</Link></Button> <Button size="sm" variant="outline" onClick={() => openEdit(c)}>Edit</Button>
                       <Button size="sm" variant="destructive" onClick={() => setDeleteId(c._id)}>Delete</Button>
                     </TableCell>
                   </TableRow>
